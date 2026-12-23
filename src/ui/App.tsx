@@ -13,6 +13,7 @@ import RoleDashboard from './RoleDashboard';
 import { loadAttempts, loadExercises, loadModels, saveAttempts, uid } from '../content/library';
 import { loadEnrollments, saveEnrollments } from '../platform/store';
 import AuthPage from './AuthPage';
+import LandingPage from './LandingPage';
 import type { AuthPageMode } from './AuthPage';
 import { authRoute, currentSession, restoreSession, signOut, type AuthSession } from '../platform/auth';
 
@@ -48,7 +49,8 @@ export default function App(){
  const submit=()=>{setSim(s=>recordAction(s,'Assessment submitted',`Procedure submitted for review at ${s.score}% completion score.`,'success',0));if(activeExerciseId){const model=loadModels().find(m=>m.id===activeExercise?.modelId);const completedAt=new Date().toISOString();saveAttempts([{id:uid('ATT'),exerciseId:activeExerciseId,scenarioId,exerciseVersion:activeExercise?.version??1,modelVersion:model?.version??'prototype',score:sim.score,actions:sim.events.length+1,completedAt},...loadAttempts()]);const enrollmentRows=loadEnrollments();saveEnrollments(enrollmentRows.map(en=>en.discipline===activeExercise?.discipline?{...en,sessionGrades:{...en.sessionGrades,[activeExerciseId]:sim.score}}:en));}setReport('Your technical report is ready. It includes procedure events, diagnostic readings, safety notes and competency scores.');setPage('Technical Reports');};
  const readingAvailable=(key:string)=>sim.completed.includes(`inspect:${scenario.readingTargets[key]}`);
  const modelSupported=typeof navigator!=='undefined'&&'xr'in navigator;
- if(['/login','/signup','/forgot-password','/reset-password'].includes(pathname)||(!authSession&&pathname==='/'))return <AuthPage mode={pathname==='/signup'?'signup':(['forgot-password','reset-password'].includes(pathname.slice(1))?pathname.slice(1) as AuthPageMode:'login')} onAuthenticated={()=>{window.history.replaceState({},'', '/');setPathname('/');setAuthSession(currentSession());}}/>;
+ if(pathname==='/'&&!authSession)return <LandingPage/>;
+ if(['/login','/signup','/forgot-password','/reset-password'].includes(pathname))return <AuthPage mode={pathname==='/signup'?'signup':(['forgot-password','reset-password'].includes(pathname.slice(1))?pathname.slice(1) as AuthPageMode:'login')} onAuthenticated={()=>{window.history.replaceState({},'', '/');setPathname('/');setAuthSession(currentSession());}}/>;
  const displayName=authSession?.user.user_metadata?.full_name||authSession?.user.email||'Guest learner';const avatarText=displayName.split(/[\s@._-]+/).filter(Boolean).slice(0,2).map(part=>part[0].toUpperCase()).join('')||'VE';
  return <div className={`app-shell ${dark?'dark':'light'}`}>
   <aside className={`sidebar ${drawer?'open':''}`}>
