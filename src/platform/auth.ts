@@ -1,6 +1,6 @@
 const supabaseUrl=(import.meta.env.VITE_SUPABASE_URL||import.meta.env.NEXT_PUBLIC_SUPABASE_URL as string|undefined)?.replace(/\/$/,'');
 const anonKey=(import.meta.env.VITE_SUPABASE_ANON_KEY||import.meta.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||import.meta.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) as string|undefined;
-const canonicalSiteUrl=((import.meta.env.NEXT_PUBLIC_SITE_URL as string|undefined)||'https://practech.app').replace(/\/$/,'');
+const canonicalSiteUrl=((import.meta.env.NEXT_PUBLIC_SITE_URL as string|undefined)||'https://www.practech.app').replace(/\/$/,'');
 const storageKey='vew-auth-session-v1';
 export type AuthUser={id:string;email?:string;user_metadata?:{full_name?:string}};
 export type AuthSession={access_token:string;refresh_token:string;expires_at?:number;expires_in?:number;user:AuthUser;role?:'student'|'tutor'|'admin'};
